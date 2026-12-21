@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GramUdyam AI — Mobile &amp; Desktop Rural Business &amp; Scheme Assistant</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #f0f5f1;
+      --primary: #14532d;
+      --primary-mid: #166534;
+      --primary-light: #dcfce7;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-light: #dbeafe;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(17, 24, 39, 0.06);
+      --bottom-nav-h: 66px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 24px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f3d21 0%, #166534 65%, #1e7e45 100%);
+      color: #fff;
+      padding: 14px 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.14);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .brand h1 { font-size: 1.08rem; font-weight: 700; line-height: 1.25; }
+    .brand p { font-size: 0.75rem; opacity: 0.88; }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-select, .btn {
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .lang-select { background: rgba(255,255,255,0.14); color: #fff; }
+    .lang-select option { color: #111827; background: #fff; }
+    .btn-light { background: #fff; color: var(--primary); border-color: #fff; }
+    .btn-light:hover { background: #ecfdf5; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; min-height: 44px; }
+    .btn-primary:hover { background: var(--primary-mid); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+      display: inline-grid;
+      place-items: center;
+      background: #ecfdf5;
+      color: var(--primary);
+      border: 1px solid #86efac;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+
+    /* Main Responsive Grid */
+    .container {
+      max-width: 1280px;
+      margin: 18px auto 36px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e5e7eb;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-green { background: var(--primary-light); color: var(--primary); }
+    .badge-amber { background: var(--accent-light); color: #92400e; }
+    .badge-blue { background: var(--blue-light); color: var(--blue); }
+
+    /* Form Controls (16px avoids mobile auto-zoom) */
+    .nlp-box {
+      background: linear-gradient(135deg, #ecfdf5, #fefce8);
+      border: 1px dashed #16a34a;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .nlp-box label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .nlp-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .nlp-row input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus, .field select:focus {
+      outline: 2px solid #86efac;
+      border-color: var(--primary);
+    }
+    .range-slider {
+      width: 100%;
+      margin-top: 8px;
+      accent-color: var(--primary);
+      height: 28px;
+      cursor: pointer;
+    }
+    .helper-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .preset-chip {
+      font-size: 0.8rem;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .preset-chip:hover, .preset-chip:active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Desktop Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(20, 83, 45, 0.2);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .kpi-val { font-size: 1.24rem; font-weight: 800; color: var(--primary); margin-top: 3px; word-break: break-word; }
+    .kpi-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+
+    /* Feasibility Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .sub-card {
+      background: #fbfdfb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .sub-card h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sub-card p, .sub-card li { font-size: 0.87rem; color: #374151; }
+    .sub-card ul { padding-left: 18px; margin-top: 6px; }
+    .sub-card li { margin-bottom: 5px; }
+
+    /* SWOT Matrix */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .swot-box { border-radius: 8px; padding: 12px; font-size: 0.84rem; }
+    .swot-s { background: #ecfdf5; border: 1px solid #a7f3d0; }
+    .swot-w { background: #fffbeb; border: 1px solid #fde68a; }
+    .swot-o { background: #eff6ff; border: 1px solid #bfdbfe; }
+    .swot-t { background: #fef2f2; border: 1px solid #fecaca; }
+    .swot-box h4 { font-size: 0.83rem; font-weight: 800; margin-bottom: 5px; }
+
+    /* Meter Bar */
+    .meter-wrap { margin-top: 10px; }
+    .meter-track { height: 11px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Scheme Banner */
+    .scheme-banner {
+      border-radius: 10px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .scheme-micro { background: linear-gradient(90deg, #ecfdf5, #d1fae5); border: 1px solid #34d399; }
+    .scheme-term { background: linear-gradient(90deg, #eff6ff, #dbeafe); border: 1px solid #60a5fa; }
+
+    /* Tables (Desktop Default) */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 430px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 11px; text-align: right; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+    th:first-child, td:first-child,
+    th:nth-child(2), td:nth-child(2) { text-align: left; }
+    thead th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    tr.moratorium-row { background: #fffbeb; }
+
+    /* Visual Bar Split */
+    .split-bar { height: 18px; border-radius: 999px; overflow: hidden; display: flex; margin: 10px 0; background: #e5e7eb; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.81rem; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+
+    /* AI Chat */
+    .chat-box {
+      height: 330px;
+      overflow-y: auto;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg { max-width: 88%; padding: 10px 13px; border-radius: 11px; font-size: 0.88rem; line-height: 1.48; }
+    .msg-ai { background: #fff; border: 1px solid #d1d5db; align-self: flex-start; }
+    .msg-user { background: var(--primary); color: #fff; align-self: flex-end; }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+
+    .notice {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+
+    /* Mobile Bottom Navigation (Hidden on Desktop) */
+    .mobile-nav {
+      display: none;
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 12px;
+      }
+      body {
+        padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px);
+      }
+      .tabs { display: none; }
+
+      /* On mobile, sidebar behaves like a tab view ("setup") */
+      .sidebar-col { display: none; }
+      .sidebar-col.mobile-active { display: block; }
+      .results-col.mobile-hidden { display: none; }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        background: #ffffff;
+        border-top: 1px solid #d1d5db;
+        box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+        z-index: 60;
+      }
+      .mnav-btn {
+        border: none;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        padding: 6px 4px;
+      }
+      .mnav-btn .mnav-ico { font-size: 1.15rem; line-height: 1; }
+      .mnav-btn.active {
+        color: var(--primary);
+        background: #f0fdf4;
+        border-top: 3px solid var(--primary);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .module-grid, .swot-grid { grid-template-columns: 1fr; }
+      .brand p { display: none; }
+      .brand h1 { font-size: 0.98rem; }
+      .card { padding: 14px; }
+      .kpi-val { font-size: 1.1rem; }
+      .chat-box { height: 52vh; min-height: 260px; }
+    }
+
+    /* Mobile Table -> Card Transformation (Zero Horizontal Scroll) */
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .table-wrap { max-height: none; border: none; overflow: visible; }
+      .responsive-table thead { display: none; }
+      .responsive-table tbody tr {
+        display: block;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      }
+      .responsive-table tbody tr.moratorium-row {
+        background: #fffbeb;
+        border-color: #fde68a;
+      }
+      .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        border-bottom: 1px dashed #f1f5f9;
+        text-align: right !important;
+        white-space: normal;
+        gap: 12px;
+      }
+      .responsive-table td:last-child { border-bottom: none; }
+      .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--muted);
+        text-align: left;
+        font-size: 0.78rem;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Print Styles (Always prints complete report cleanly) */
+    @media print {
+      header, .sidebar-col, .tabs, .mobile-nav, .no-print { display: none !important; }
+      body { padding-bottom: 0; background: #fff; }
+      .container { grid-template-columns: 1fr; margin: 0; padding: 0; }
+      .results-col { display: block !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .table-wrap { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">₹</div>
+      <div>
+        <h1 id="t-appTitle">GramUdyam AI — Rural Business &amp; Scheme Assistant</h1>
+        <p id="t-appSub">Hyper-Local Feasibility &amp; Concessional Credit Router (SCA / CA Schemes)</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select" aria-label="Select Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mr">मराठी</option>
+        <option value="ta">தமிழ்</option>
+        <option value="bn">বাংলা</option>
+      </select>
+      <button class="btn btn-light" onclick="window.print()" id="t-printBtn">Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- LEFT SIDEBAR (Desktop) / SETUP TAB (Mobile) -->
+  <aside class="sidebar-col mobile-active" id="setupPanel">
+    <div class="card">
+      <div class="card-title">
+        <span id="t-inputTitle">Entrepreneur Profile &amp; Inputs</span>
+        <span class="badge badge-green">NLP + Voice</span>
+      </div>
+
+      <!-- NLP Natural Language Input + Voice -->
+      <div class="nlp-box">
+        <label for="nlpInput" id="t-nlpLabel">Quick NLP Prompt (Type or Speak in your words)</label>
+        <div class="nlp-row">
+          <input id="nlpInput" type="text" placeholder="e.g. Rampur village Barabanki, 100000 margin, Dairy" />
+          <button type="button" class="btn-icon" id="micBtn" onclick="startVoice()" title="Voice Input" aria-label="Voice Input">🎙️</button>
+          <button type="button" class="btn btn-primary" onclick="parseNLP()" id="t-nlpBtn">Fill</button>
+        </div>
+        <div id="micStatus" role="status" style="font-size:0.8rem; margin-top:6px; color:var(--muted);"></div>
+      </div>
+
+      <div class="field">
+        <label for="villageInput" id="t-lblVillage">Village / Gram Panchayat</label>
+        <input id="villageInput" type="text" value="Rampur" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="blockInput" id="t-lblBlock">Block / Taluka</label>
+          <input id="blockInput" type="text" value="Barabanki Sadar" />
+        </div>
+        <div class="field">
+          <label for="districtInput" id="t-lblDistrict">District &amp; State</label>
+          <input id="districtInput" type="text" value="Barabanki, UP" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="categorySelect" id="t-lblCategory">Proposed Business Category</label>
+        <select id="categorySelect">
+          <option value="dairy">Dairy &amp; Milk Collection Unit</option>
+          <option value="retail">Rural Retail / Kirana &amp; Agri-Input Store</option>
+          <option value="textiles">Textiles, Tailoring &amp; Garment Unit</option>
+          <option value="agro">Agro-Processing (Flour / Dal / Spice Mill)</option>
+          <option value="poultry">Poultry / Goat Rearing Micro-Farm</option>
+          <option value="handicrafts">Artisan Handicrafts &amp; Bamboo/Pottery</option>
+          <option value="csc">Digital Kendra / Solar Repair &amp; Services</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="marginInput" id="t-lblMargin">Available Margin Capital (10% Own Share in ₹)</label>
+        <input id="marginInput" type="number" inputmode="numeric" min="1000" max="1000000" step="1000" value="100000" />
+        <input id="marginSlider" class="range-slider" type="range" min="5000" max="500000" step="1000" value="100000" aria-label="Margin Capital Slider" />
+        <div class="helper-row">
+          <span>Min ₹5,000</span>
+          <strong id="marginLakhLabel" style="color:var(--primary);">₹1.00 Lakh (Project: ₹10.00 Lakh)</strong>
+          <span>₹5.00 Lakh</span>
+        </div>
+        <div class="presets">
+          <button type="button" class="preset-chip" onclick="setMargin(10000)">₹10K</button>
+          <button type="button" class="preset-chip" onclick="setMargin(14000)">₹14K</button>
+          <button type="button" class="preset-chip" onclick="setMargin(50000)">₹50K</button>
+          <button type="button" class="preset-chip" onclick="setMargin(100000)">₹1L</button>
+          <button type="button" class="preset-chip" onclick="setMargin(300000)">₹3L</button>
+          <button type="button" class="preset-chip" onclick="setMargin(500000)">₹5L</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="geoDensity" id="t-lblGeoType">Local Geography Profile</label>
+        <select id="geoDensity">
+          <option value="semi_urban">Semi-Urban / Highway-Connected Block</option>
+          <option value="agrarian" selected>Agrarian Cluster (5–10 km to Mandi)</option>
+          <option value="remote">Remote Gram Panchayat (Low Connectivity)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-primary" style="width:100%; font-size:0.95rem;" onclick="generateAndOpenReport()" id="t-generateBtn">
+        Generate Feasibility &amp; Loan Plan →
+      </button>
+    </div>
+
+    <!-- Scheme Rules Reference Card -->
+    <div class="card" style="background: var(--surface-alt);">
+      <div class="card-title" style="font-size:0.94rem;" id="t-rulesTitle">Concessional Credit Rules</div>
+      <div style="font-size:0.82rem; color: var(--muted);">
+        <p style="margin-bottom:6px;"><strong>1. Structuring Ratio:</strong> 10% Beneficiary Margin + 90% SCA/CA Loan.</p>
+        <p style="margin-bottom:6px;"><strong>2. Micro Finance (&lt; ₹1.40L Project):</strong> Max ₹1.25L loan, <strong>6.5% p.a.</strong>, 3-yr tenure, <strong>3-mo moratorium</strong>.</p>
+        <p><strong>3. Term Loan (₹1.40L – ₹50.00L Project):</strong> Max ₹45.00L loan, <strong>8.0% p.a.</strong>, 7-yr tenure, <strong>6-mo moratorium</strong>.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN CONTENT -->
+  <section class="results-col mobile-hidden" id="resultsCol">
+    <!-- Top KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label" id="t-kpiMargin">Your Margin (10%)</div>
+        <div class="kpi-val" id="kpiMarginVal">₹1,00,000</div>
+        <div class="kpi-sub">Own contribution</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="t-kpiProject">Project Cost</div>
+        <div class="kpi-val" id="kpiProjectVal">₹10,00,000</div>
+        <div class="kpi-sub">10x Multiplier</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="t-kpiLoan">Eligible Loan (90%)</div>
+        <div class="kpi-val" id="kpiLoanVal">₹9,00,000</div>
+        <div class="kpi-sub">Concessional Credit</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="t-kpiEMI">Quarterly EMI</div>
+        <div class="kpi-val" id="kpiEMIVal">₹44,724</div>
+        <div class="kpi-sub" id="kpiEMISub">Post-moratorium</div>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation Tabs -->
+    <div class="tabs no-print">
+      <button class="tab-btn active" data-view="module1" onclick="switchView('module1')" id="t-tab1">Module 1: Hyper-Local Feasibility Report</button>
+      <button class="tab-btn" data-view="module2" onclick="switchView('module2')" id="t-tab2">Module 2: Smart Calculator &amp; EMI Schedule</button>
+      <button class="tab-btn" data-view="advisor" onclick="switchView('advisor')" id="t-tab3">Guided Business Advisor</button>
+    </div>
+
+    <!-- MODULE 1: HYPER-LOCAL BUSINESS FEASIBILITY REPORT -->
+    <div id="tab-module1" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span id="feasibilityHeader">Hyper-Local Feasibility Report — Rampur, Barabanki</span>
+          <span class="badge badge-green" id="viabilityScoreBadge">Viability Score: 84/100</span>
+        </div>
+
+        <div class="notice">Estimates use category-level assumptions, not surveyed village data.</div>
+        <div class="module-grid">
+          <div class="sub-card">
+            <h3>1. <span id="t-m1Title">Market Reach (5–10 km Radius)</span></h3>
+            <p id="m1ReachSummary"></p>
+            <ul id="m1ReachChannels"></ul>
+          </div>
+
+          <div class="sub-card">
+            <h3>2. <span id="t-m2Title">Opportunity &amp; Underserved Niches</span></h3>
+            <p id="m2OppSummary"></p>
+            <ul id="m2OppList"></ul>
+          </div>
+
+          <div class="sub-card">
+            <h3>4. <span id="t-m4Title">Localized Threats Identification</span></h3>
+            <ul id="m4ThreatsList"></ul>
+          </div>
+
+          <div class="sub-card">
+            <h3>5. <span id="t-m5Title">Block-Level Competitor Mapping</span></h3>
+            <p id="m5CompSummary"></p>
+            <div class="meter-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700;">
+                <span>Market Saturation Index</span>
+                <span id="m5SatLabel">Moderate (42%)</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" id="m5SatBar" style="width:42%; background:#16a34a;"></div>
+              </div>
+            </div>
+            <p id="m5CompAdvice" style="margin-top:6px;"></p>
+          </div>
+        </div>
+
+        <div class="sub-card" style="margin-top:14px;">
+          <h3>3. <span id="t-m3Title">General Business Analysis (SWOT — Tailored to Budget)</span></h3>
+          <div class="swot-grid">
+            <div class="swot-box swot-s"><h4>Strengths (S)</h4><ul id="swotS"></ul></div>
+            <div class="swot-box swot-w"><h4>Weaknesses (W)</h4><ul id="swotW"></ul></div>
+            <div class="swot-box swot-o"><h4>Opportunities (O)</h4><ul id="swotO"></ul></div>
+            <div class="swot-box swot-t"><h4>Threats (T)</h4><ul id="swotT"></ul></div>
+          </div>
+        </div>
+
+        <div class="sub-card" style="margin-top:14px;">
+          <h3>6. <span id="t-m6Title">Product Market Value &amp; Regional Pricing Strategy</span></h3>
+          <p id="m6PricingIntro"></p>
+          <div class="table-wrap" style="margin-top:10px; max-height:260px;">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th>Product / SKU</th>
+                  <th>Unit</th>
+                  <th>Village Price</th>
+                  <th>Block Town Value</th>
+                  <th>Est. Gross Margin</th>
+                </tr>
+              </thead>
+              <tbody id="m6PricingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 2: SMART FINANCIAL CALCULATOR & SCHEME ROUTER -->
+    <div id="tab-module2" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span id="t-mod2Title">Smart Financial Structuring &amp; Scheme Auto-Router</span>
+          <span class="badge badge-blue" id="schemeBadge">Term Loan Scheme</span>
+        </div>
+
+        <div id="capNotice" class="notice" style="display:none;"></div>
+
+        <div id="schemeBanner" class="scheme-banner scheme-term">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; opacity:0.8;">Auto-Routed Government Scheme</div>
+            <div style="font-size:1.1rem; font-weight:800;" id="schemeName">Term Loan Scheme (₹1.40 Lakh – ₹50.00 Lakh)</div>
+            <div style="font-size:0.84rem; margin-top:2px;" id="schemeMeta">8.0% p.a. • 7 Years Tenure • 6-Month Moratorium</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem; font-weight:700;">Total Interest Outgo</div>
+            <div style="font-size:1.15rem; font-weight:800;" id="totalInterestDisplay">₹2,62,824</div>
+          </div>
+        </div>
+
+        <div class="module-grid" style="margin-bottom:16px;">
+          <div class="sub-card">
+            <h3>Capital &amp; Working Capital Deployment</h3>
+            <div class="split-bar" id="capSplitBar"></div>
+            <div class="legend" id="capLegend"></div>
+            <ul id="capBreakdownList" style="margin-top:10px;"></ul>
+          </div>
+
+          <div class="sub-card">
+            <h3>Monthly Operational Viability Snapshot</h3>
+            <ul id="opexList"></ul>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:0.98rem; color:var(--primary);">Quarterly Repayment &amp; Moratorium Schedule</h3>
+          <button class="btn btn-outline no-print" style="min-height:38px; padding:6px 12px; font-size:0.82rem;" onclick="downloadCSV()">Export Schedule CSV</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Quarter</th>
+                <th>Phase</th>
+                <th>Opening Balance</th>
+                <th>Quarterly EMI</th>
+                <th>Principal</th>
+                <th>Interest</th>
+                <th>Closing Balance</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: AI MULTILINGUAL BUSINESS ADVISOR CHAT -->
+    <div id="tab-advisor" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span id="t-aiTitle">Guided Business Advisor</span>
+          <span class="badge badge-amber">Context-Aware</span>
+        </div>
+
+        <div class="quick-prompts no-print">
+          <button class="preset-chip" onclick="askPreset('How do I apply for this loan through SCA/CA?')">Loan Docs?</button>
+          <button class="preset-chip" onclick="askPreset('How can I reduce seasonal and supply chain risks?')">Reduce Risks?</button>
+          <button class="preset-chip" onclick="askPreset('Is my working capital enough for the moratorium period?')">Moratorium Cashflow?</button>
+          <button class="preset-chip" onclick="askPreset('Compare Micro Finance vs Term Loan')">Micro vs Term?</button>
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="nlp-row no-print">
+          <input id="chatInput" type="text" placeholder="Ask about pricing, buyers, documents, EMI..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn btn-primary" onclick="sendChat()" style="padding:0 16px;">Ask</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MOBILE STICKY BOTTOM NAVIGATION -->
+<nav class="mobile-nav no-print" aria-label="Mobile Navigation">
+  <button class="mnav-btn active" data-view="setup" onclick="switchView('setup')">
+    <span class="mnav-ico">⚙️</span>
+    <span id="m-navSetup">Setup</span>
+  </button>
+  <button class="mnav-btn" data-view="module1" onclick="switchView('module1')">
+    <span class="mnav-ico">📊</span>
+    <span id="m-navReport">Report</span>
+  </button>
+  <button class="mnav-btn" data-view="module2" onclick="switchView('module2')">
+    <span class="mnav-ico">₹</span>
+    <span id="m-navFinance">Finance</span>
+  </button>
+  <button class="mnav-btn" data-view="advisor" onclick="switchView('advisor')">
+    <span class="mnav-ico">💬</span>
+    <span id="m-navAI">Advisor</span>
+  </button>
+</nav>
+
+<script>
+  // ==============================
+  // 1. MULTILINGUAL DICTIONARY
+  // ==============================
+  const i18n = {
+    en: {
+      appTitle: "GramUdyam AI — Rural Business & Scheme Assistant",
+      appSub: "Hyper-Local Feasibility & Concessional Credit Router (SCA / CA Schemes)",
+      printBtn: "Save PDF",
+      inputTitle: "Entrepreneur Profile & Inputs",
+      nlpLabel: "Quick NLP Prompt (Type or Speak in your words)",
+      nlpBtn: "Fill",
+      lblVillage: "Village / Gram Panchayat",
+      lblBlock: "Block / Taluka",
+      lblDistrict: "District & State",
+      lblCategory: "Proposed Business Category",
+      lblMargin: "Available Margin Capital (10% Own Share in ₹)",
+      lblGeoType: "Local Geography Profile",
+      generateBtn: "Generate Feasibility & Loan Plan →",
+      rulesTitle: "Concessional Credit Rules",
+      kpiMargin: "Your Margin (10%)",
+      kpiProject: "Project Cost",
+      kpiLoan: "Eligible Loan (90%)",
+      kpiEMI: "Quarterly EMI",
+      tab1: "Module 1: Hyper-Local Feasibility Report",
+      tab2: "Module 2: Smart Calculator & EMI Schedule",
+      tab3: "Guided Business Advisor",
+      m1Title: "Market Reach (5–10 km Radius)",
+      m2Title: "Opportunity & Underserved Niches",
+      m3Title: "General Business Analysis (SWOT — Tailored to Budget)",
+      m4Title: "Localized Threats Identification",
+      m5Title: "Block-Level Competitor Mapping",
+      m6Title: "Product Market Value & Regional Pricing Strategy",
+      mod2Title: "Smart Financial Structuring & Scheme Auto-Router",
+      aiTitle: "Guided Business Advisor"
+    },
+    hi: {
+      appTitle: "ग्रामउद्यम AI — ग्रामीण व्यवसाय एवं ऋण सहायक",
+      appSub: "हाइपर-लोकल बाजार व्यवहार्यता और रियायती ऋण राउटर (SCA / CA)",
+      printBtn: "PDF सेव",
+      inputTitle: "उद्यमी विवरण एवं इनपुट",
+      nlpLabel: "त्वरित NLP प्रॉम्प्ट (लिखें या बोलें)",
+      nlpBtn: "भरें",
+      lblVillage: "गाँव / ग्राम पंचायत",
+      lblBlock: "ब्लॉक / तहसील",
+      lblDistrict: "जिला एवं राज्य",
+      lblCategory: "प्रस्तावित व्यवसाय श्रेणी",
+      lblMargin: "उपलब्ध मार्जिन पूंजी (10% हिस्सा ₹ में)",
+      lblGeoType: "स्थानीय भौगोलिक स्थिति",
+      generateBtn: "व्यवहार्यता और ऋण योजना बनाएं →",
+      rulesTitle: "रियायती ऋण योजना नियम",
+      kpiMargin: "आपका मार्जिन (10%)",
+      kpiProject: "परियोजना लागत",
+      kpiLoan: "पात्र ऋण (90%)",
+      kpiEMI: "तिमाही किस्त (EMI)",
+      tab1: "मॉड्यूल 1: हाइपर-लोकल व्यवहार्यता रिपोर्ट",
+      tab2: "मॉड्यूल 2: स्मार्ट कैलकुलेटर एवं EMI अनुसूची",
+      tab3: "AI बहुभाषी व्यवसाय सलाहकार",
+      m1Title: "बाजार पहुंच (5–10 किमी दायरा)",
+      m2Title: "अवसर एवं अप्रयुक्त स्थानीय बाजार",
+      m3Title: "सामान्य व्यवसाय विश्लेषण (बजट आधारित SWOT)",
+      m4Title: "स्थानीय जोखिमों की पहचान",
+      m5Title: "ब्लॉक-स्तरीय प्रतिस्पर्धी मानचित्रण",
+      m6Title: "उत्पाद बाजार मूल्य एवं क्षेत्रीय मूल्य निर्धारण",
+      mod2Title: "स्मार्ट वित्तीय संरचना एवं योजना राउटर",
+      aiTitle: "बहुभाषी हाइपर-लोकल AI व्यवसाय सलाहकार"
+    },
+    mr: {
+      appTitle: "ग्रामउद्यम AI — ग्रामीण व्यवसाय व कर्ज सहाय्यक",
+      appSub: "हायपर-लोकल बाजार व्यवहार्यता आणि सवलतीचे कर्ज राउटर",
+      printBtn: "PDF जतन",
+      inputTitle: "उद्योजक माहिती व इनपुट",
+      nlpLabel: "जलद NLP प्रॉम्प्ट (लिहा किंवा बोला)",
+      nlpBtn: "भरा",
+      lblVillage: "गाव / ग्रामपंचायत",
+      lblBlock: "तालुका / ब्लॉक",
+      lblDistrict: "जिल्हा व राज्य",
+      lblCategory: "प्रस्तावित व्यवसाय श्रेणी",
+      lblMargin: "उपलब्ध मार्जिन भांडवल (10% हिस्सा ₹ मध्ये)",
+      lblGeoType: "स्थानिक भौगोलिक परिस्थिती",
+      generateBtn: "व्यवहार्यता व कर्ज योजना तयार करा →",
+      rulesTitle: "सवलतीच्या कर्ज योजनेचे नियम",
+      kpiMargin: "तुमचे मार्जिन (10%)",
+      kpiProject: "प्रकल्प खर्च",
+      kpiLoan: "पात्र कर्ज (90%)",
+      kpiEMI: "त्रैमासिक हप्ता",
+      tab1: "मॉड्यूल 1: हायपर-लोकल व्यवहार्यता अहवाल",
+      tab2: "मॉड्यूल 2: स्मार्ट कॅल्क्युलेटर व EMI वेळापत्रक",
+      tab3: "AI बहुभाषिक व्यवसाय सल्लागार",
+      m1Title: "बाजारपेठ पोहोच (5–10 किमी परिघ)",
+      m2Title: "संधी व स्थानिक गरजा",
+      m3Title: "व्यवसाय विश्लेषण (बजेटनुसार SWOT)",
+      m4Title: "स्थानिक धोके व अडचणी",
+      m5Title: "तालुका स्तरावरील स्पर्धक नकाशा",
+      m6Title: "उत्पादन बाजारमूल्य व किंमत धोरण",
+      mod2Title: "स्मार्ट आर्थिक रचना व योजना राउटर",
+      aiTitle: "बहुभाषिक हायपर-लोकल AI सल्लागार"
+    },
+    ta: {
+      appTitle: "கிராமஉத்யம் AI — கிராமப்புற வணிக ஆலோசகர்",
+      appSub: "உள்ளூர் சந்தை சாத்தியக்கூறு & சலுகைக் கடன் வழிகாட்டி",
+      printBtn: "PDF சேமி",
+      inputTitle: "தொழில்முனைவோர் விவரங்கள்",
+      nlpLabel: "விரைவு NLP உள்ளீடு (எழுதவும் / பேசவும்)",
+      nlpBtn: "நிரப்பு",
+      lblVillage: "கிராமம் / பஞ்சாயத்து",
+      lblBlock: "வட்டாரம் / தாலுகா",
+      lblDistrict: "மாவட்டம் & மாநிலம்",
+      lblCategory: "வணிக வகை",
+      lblMargin: "கிடைக்கும் மார்ஜின் மூலதனம் (10% ₹)",
+      lblGeoType: "உள்ளூர் புவியியல் அமைப்பு",
+      generateBtn: "திட்டம் உருவாக்கு →",
+      rulesTitle: "சலுகைக் கடன் விதிகள்",
+      kpiMargin: "உங்கள் பங்கு (10%)",
+      kpiProject: "திட்ட மதிப்பு",
+      kpiLoan: "தகுதியான கடன் (90%)",
+      kpiEMI: "காலாண்டு தவணை",
+      tab1: "பகுதி 1: உள்ளூர் வணிக சாத்தியக்கூறு அறிக்கை",
+      tab2: "பகுதி 2: கடன் கணிப்பான் & EMI அட்டவணை",
+      tab3: "AI பன்மொழி வணிக ஆலோசகர்",
+      m1Title: "சந்தை எல்லை (5–10 கி.மீ)",
+      m2Title: "வாய்ப்புகள் & தேவைகள்",
+      m3Title: "SWOT வணிக பகுப்பாய்வு",
+      m4Title: "உள்ளூர் அபாயங்கள்",
+      m5Title: "போட்டியாளர் அடர்த்தி",
+      m6Title: "பொருள் சந்தை மதிப்பு & விலை",
+      mod2Title: "நிதி கட்டமைப்பு & திட்டத் தேர்வு",
+      aiTitle: "பன்மொழி AI வணிக ஆலோசகர்"
+    },
+    bn: {
+      appTitle: "গ্রামউদ্যম AI — গ্রামীণ ব্যবসা ও ঋণ সহায়ক",
+      appSub: "হাইপার-লোকাল বাজার সমীক্ষা ও সহজ শর্তে ঋণ রাউটার",
+      printBtn: "PDF সংরক্ষণ",
+      inputTitle: "উদ্যোক্তার তথ্য ও ইনপুট",
+      nlpLabel: "দ্রুত NLP প্রম্পট (লিখুন বা বলুন)",
+      nlpBtn: "পূরণ",
+      lblVillage: "গ্রাম / গ্রাম পঞ্চায়েত",
+      lblBlock: "ব্লক / তালুক",
+      lblDistrict: "জেলা ও রাজ্য",
+      lblCategory: "প্রস্তাবিত ব্যবসার ধরন",
+      lblMargin: "মার্জিন মূলধন (১০% নিজস্ব অংশ ₹)",
+      lblGeoType: "স্থানীয় ভৌগোলিক অবস্থান",
+      generateBtn: "সম্ভাব্যতা ও ঋণ পরিকল্পনা তৈরি করুন →",
+      rulesTitle: "সহজ শর্তে ঋণের নিয়মাবলী",
+      kpiMargin: "আপনার মার্জিন (১০%)",
+      kpiProject: "প্রকল্প ব্যয়",
+      kpiLoan: "যোগ্য ঋণ (৯০%)",
+      kpiEMI: "ত্রৈমাসিক কিস্তি",
+      tab1: "মডিউল ১: হাইপার-লোকাল সম্ভাব্যতা প্রতিবেদন",
+      tab2: "মডিউল ২: স্মার্ট ক্যালকুলেটর ও EMI সূচি",
+      tab3: "AI বহুভাষিক ব্যবসা পরামর্শদাতা",
+      m1Title: "বাজারের পরিধি (৫–১০ কিমি)",
+      m2Title: "সুযোগ ও অপূর্ণ চাহিদা",
+      m3Title: "বাজেট ভিত্তিক SWOT বিশ্লেষণ",
+      m4Title: "স্থানীয় ঝুঁকি চিহ্নিতকরণ",
+      m5Title: "ব্লক-স্তরের প্রতিযোগী মানচিত্র",
+      m6Title: "পণ্যের বাজার মূল্য ও মূল্য নির্ধারণ",
+      mod2Title: "স্মার্ট আর্থিক কাঠামো ও স্কিম নির্বাচন",
+      aiTitle: "বহুভাষিক AI ব্যবসা পরামর্শদাতা"
+    }
+  };
+
+  // ==============================
+  // 2. HYPER-LOCAL SECTOR DATABASE
+  // ==============================
+  const sectorDB = {
+    dairy: {
+      name: "Dairy & Milk Collection Unit",
+      keywords: ["dairy", "milk", "cow", "buffalo", "paneer", "ghee", "दूध", "डेयरी"],
+      baseHouseholdsPerKm2: 145,
+      channels: [
+        "Direct morning/evening household doorstep milk subscription in village cluster",
+        "Block-level Cooperative Dairy Chilling Center & State Milk Federation procurement",
+        "Local sweet shops (Halwais), tea stalls, and Anganwadi nutrition supply"
+      ],
+      niches: [
+        "A2/Buffalo high-fat fresh milk & unadulterated Desi Ghee for semi-urban households",
+        "Paneer & Khoya B2B supply to block-headquarter sweet shops during festival peaks",
+        "Organic vermicompost / bio-slurry sale to local vegetable farmers as secondary revenue"
+      ],
+      threats: [
+        "Summer green-fodder scarcity driving feed costs up by 18–25% between April–June",
+        "Milk spoilage risk if power cuts disrupt cooling/chilling beyond 4 hours",
+        "Dependency on a single private milk contractor depressing farm-gate procurement rates"
+      ],
+      saturationBase: 38,
+      compNote: "High informal household cattle ownership, but very few hygienic cold-chain or value-added paneer/ghee micro-units in the block.",
+      capSplit: { fixed: 0.58, working: 0.30, contingency: 0.12 },
+      fixedDesc: "Milch animals / chilling vat, stainless cans, lactometer & shed setup",
+      workingDesc: "3-month dry/green fodder buffer, veterinary care & transport fuel",
+      opexMargin: 0.24,
+      skus: [
+        { item: "Fresh Buffalo Milk (6.5% Fat)", unit: "1 Litre", village: "₹56", town: "₹66", margin: "21%" },
+        { item: "Fresh Cow Milk (4.2% Fat)", unit: "1 Litre", village: "₹46", town: "₹54", margin: "19%" },
+        { item: "Fresh Malai Paneer", unit: "1 Kg", village: "₹320", town: "₹380", margin: "31%" },
+        { item: "Bilona Desi Ghee", unit: "1 Kg", village: "₹680", town: "₹850", margin: "34%" }
+      ]
+    },
+    retail: {
+      name: "Rural Retail / Kirana & Agri-Input Store",
+      keywords: ["retail", "kirana", "shop", "store", "grocery", "fertilizer", "दुकान", "किराना"],
+      baseHouseholdsPerKm2: 180,
+      channels: [
+        "Walk-in daily household footfall within 2–5 km Gram Panchayat catchment",
+        "Weekly Haat-Bazaar mobile stall for adjoining hamlets",
+        "WhatsApp/UPI credit-ledger (Khata) repeat ordering for farm families"
+      ],
+      niches: [
+        "Bundled FMCG + certified seeds/micro-nutrients saving farmers a 12 km block trip",
+        "Small-pack (₹5 / ₹10 / ₹20) sachet & loose staples tailored to daily-wage cashflows",
+        "UPI cash-point & last-mile parcel pickup hub for e-commerce deliveries"
+      ],
+      threats: [
+        "Excessive informal credit (Udhar) locking up working capital during pre-harvest months",
+        "Wholesale price swings in edible oil & pulses impacting thin retail margins",
+        "Festival inventory overstocking leading to expired packaged goods"
+      ],
+      saturationBase: 58,
+      compNote: "Moderate-to-high density of tiny kiosks, but low availability of well-stocked one-stop general + agri-utility stores.",
+      capSplit: { fixed: 0.32, working: 0.58, contingency: 0.10 },
+      fixedDesc: "Shop shelving, deep freezer for cold drinks/dairy, digital weighing scale & POS",
+      workingDesc: "Fast-moving staples, pulses, edible oil, FMCG & agri-input inventory",
+      opexMargin: 0.16,
+      skus: [
+        { item: "Staple Grains & Pulses Basket", unit: "Avg Kg", village: "₹95", town: "₹105", margin: "14%" },
+        { item: "Branded FMCG Small Packs", unit: "Pack", village: "₹10–₹50", town: "MRP", margin: "18%" },
+        { item: "Cold Beverages / Dairy Retail", unit: "Bottle", village: "₹20–₹40", town: "MRP", margin: "20%" },
+        { item: "Agri-Inputs (Seeds/Bio-Fertilizer)", unit: "1 Kg", village: "₹180", town: "₹210", margin: "22%" }
+      ]
+    },
+    textiles: {
+      name: "Textiles, Tailoring & Garment Unit",
+      keywords: ["textile", "tailor", "garment", "cloth", "stitching", "embroidery", "कपड़ा", "सिलाई"],
+      baseHouseholdsPerKm2: 150,
+      channels: [
+        "School uniform bulk contracts with local government & private schools in the block",
+        "Festive & wedding custom ethnic wear orders across nearby 6–8 villages",
+        "Job-work stitching tie-ups with district town apparel wholesalers"
+      ],
+      niches: [
+        "Ready-to-wear school uniforms & affordable cotton kurtis for rural women",
+        "Alteration + custom blouse/salwar tailoring with 48-hour turnaround",
+        "Reusable cotton shopping bags & hospital linen stitching for block PHCs"
+      ],
+      threats: [
+        "Sharp seasonality: 60% of revenue concentrated around weddings and festivals",
+        "Skilled sewing-operator attrition toward district/metro garment hubs",
+        "Fabric procurement cost spikes when sourcing small lots from distant mandis"
+      ],
+      saturationBase: 34,
+      compNote: "Single-machine home tailors exist, but organized multi-machine micro-units capable of bulk school/institutional orders are scarce.",
+      capSplit: { fixed: 0.50, working: 0.38, contingency: 0.12 },
+      fixedDesc: "Motorized sewing/overlock machines, cutting table, steam iron & power backup",
+      workingDesc: "Cotton/polyester fabric rolls, threads, trims & 3-month artisan wages",
+      opexMargin: 0.28,
+      skus: [
+        { item: "School Uniform Set (Bulk)", unit: "1 Set", village: "₹420", town: "₹520", margin: "26%" },
+        { item: "Custom Ladies Kurti / Suit", unit: "1 Piece", village: "₹350", town: "₹480", margin: "35%" },
+        { item: "Cotton Tote / Carry Bags (B2B)", unit: "100 Pcs", village: "₹2,200", town: "₹2,800", margin: "29%" },
+        { item: "Blouse / Alterations Service", unit: "1 Piece", village: "₹180", town: "₹280", margin: "48%" }
+      ]
+    },
+    agro: {
+      name: "Agro-Processing (Flour / Dal / Spice Mill)",
+      keywords: ["agro", "mill", "atta", "flour", "spice", "dal", "oil", "chakki", "आटा", "मसाला"],
+      baseHouseholdsPerKm2: 165,
+      channels: [
+        "Custom-milling (Chakki service) for local farming households within 5 km",
+        "Packaged 1 kg / 5 kg whole-wheat atta, besan & haldi supplied to block kirana shops",
+        "FPO / SHG women-group aggregation for district retail & government hostels"
+      ],
+      niches: [
+        "Cold-pressed mustard/groundnut oil & chemical-free stone-ground millet flour",
+        "Clean, FSSAI-labeled 200g–500g spice pouches competing on freshness over national brands",
+        "By-product cattle bran (Choker) sold directly to nearby dairy farmers"
+      ],
+      threats: [
+        "Unstable 3-phase grid voltage/power outages halting daytime milling operations",
+        "Raw grain moisture & post-monsoon weevil infestation if storage lacks pallets",
+        "Single-crop dependency if local harvest suffers weather shock"
+      ],
+      saturationBase: 41,
+      compNote: "Basic wheat chakkis exist per cluster, but hygienic multi-grain, spice-grinding, and packaged retail processing has strong white space.",
+      capSplit: { fixed: 0.56, working: 0.34, contingency: 0.10 },
+      fixedDesc: "Pulverizer/atta chakki, mini dal mill or oil expeller, sealing machine & stabilizer",
+      workingDesc: "Raw wheat/pulses/spices procurement stock, food-grade pouches & electricity",
+      opexMargin: 0.25,
+      skus: [
+        { item: "Stone-Ground Whole Wheat Atta", unit: "5 Kg", village: "₹185", town: "₹225", margin: "20%" },
+        { item: "Pure Turmeric / Chilli Powder", unit: "500 g", village: "₹135", town: "₹175", margin: "32%" },
+        { item: "Custom Milling Service Charge", unit: "10 Kg", village: "₹35", town: "₹50", margin: "55%" },
+        { item: "Bran / Husk By-product (Cattle Feed)", unit: "50 Kg", village: "₹950", town: "₹1,100", margin: "40%" }
+      ]
+    },
+    poultry: {
+      name: "Poultry / Goat Rearing Micro-Farm",
+      keywords: ["poultry", "goat", "chicken", "egg", "bakri", "मुर्गी", "बकरी"],
+      baseHouseholdsPerKm2: 135,
+      channels: [
+        "Live bird / meat traders visiting from block town & district wholesale mandis",
+        "Direct egg & desi poultry supply to village haats and highway dhabas",
+        "Festive breeding-buck / Bakrid & local ceremonial demand"
+      ],
+      niches: [
+        "Desi / Sonali free-range birds & brown eggs commanding 35–45% price premium",
+        "Vaccinated, stall-fed improved goat breeds (Barbari/Black Bengal) for higher weight gain",
+        "Poultry litter / goat manure sold to nearby orchards and vegetable growers"
+      ],
+      threats: [
+        "Viral disease outbreaks (Ranikhet / PPR) causing 30–70% flock loss without vaccination",
+        "Feed maize/soya price volatility squeezing net batch profits",
+        "Middlemen price collusion at block mandi if transport isn't shared"
+      ],
+      saturationBase: 31,
+      compNote: "Low organized bio-secure farm density in the block; strong demand-supply gap for vaccinated desi birds and eggs.",
+      capSplit: { fixed: 0.52, working: 0.36, contingency: 0.12 },
+      fixedDesc: "Bio-secure ventilated shed, drinkers, feeders, brooding heaters & fencing",
+      workingDesc: "Day-old chicks / young kids, starter feed, vaccines & veterinary buffer",
+      opexMargin: 0.27,
+      skus: [
+        { item: "Desi / Sonali Live Bird", unit: "1 Kg", village: "₹220", town: "₹275", margin: "28%" },
+        { item: "Farm Fresh Eggs (Tray of 30)", unit: "Tray", village: "₹195", town: "₹230", margin: "22%" },
+        { item: "Stall-Fed Goat (Live Weight)", unit: "1 Kg", village: "₹360", town: "₹430", margin: "31%" },
+        { item: "Organic Poultry/Goat Manure", unit: "50 Kg", village: "₹250", town: "₹350", margin: "65%" }
+      ]
+    },
+    handicrafts: {
+      name: "Artisan Handicrafts & Bamboo/Pottery",
+      keywords: ["handicraft", "bamboo", "pottery", "craft", "artisan", "हस्तशिल्प", "बांस"],
+      baseHouseholdsPerKm2: 140,
+      channels: [
+        "District Shilp Melas, state emporiums & TRIFED/ODOP exhibition stalls",
+        "Eco-friendly packaging & basketry B2B supply to fruit/sweet shops",
+        "Online marketplaces (ONDC / Amazon Karigar / WhatsApp catalogs) via block courier"
+      ],
+      niches: [
+        "Eco-friendly bamboo lampshades, wedding hampers & plastic-free gift baskets",
+        "Terracotta water bottles, kulhads (tea cups) for highway dhabas & railway stalls",
+        "Curated corporate/government seminar gift kits"
+      ],
+      threats: [
+        "Monsoon humidity delaying natural drying and causing mold on raw bamboo/clay",
+        "Delayed payments (30–60 days) from urban exhibition buyers",
+        "Lack of standardized sizing & protective packaging during transit"
+      ],
+      saturationBase: 26,
+      compNote: "Low commercial competition in standardized, modern-design craft products; strong policy support under ODOP & rural artisan clusters.",
+      capSplit: { fixed: 0.44, working: 0.44, contingency: 0.12 },
+      fixedDesc: "Electric potter wheel / bamboo splitting & finishing tools, solar dryer & storage",
+      workingDesc: "Treated bamboo/clay raw material, eco-varnishes, corrugated boxes & wages",
+      opexMargin: 0.34,
+      skus: [
+        { item: "Terracotta Kulhads (Tea Cups)", unit: "1,000 Pcs", village: "₹750", town: "₹1,100", margin: "38%" },
+        { item: "Bamboo Gift Hamper Basket", unit: "1 Piece", village: "₹160", town: "₹290", margin: "42%" },
+        { item: "Terracotta Water Bottle / Matka", unit: "1 Piece", village: "₹140", town: "₹240", margin: "36%" },
+        { item: "Artisan Home Decor Lamp", unit: "1 Piece", village: "₹380", town: "₹650", margin: "44%" }
+      ]
+    },
+    csc: {
+      name: "Digital Kendra / Solar Repair & Services",
+      keywords: ["digital", "csc", "solar", "computer", "repair", "service", "ई-मित्र"],
+      baseHouseholdsPerKm2: 170,
+      channels: [
+        "Gram Panchayat citizens seeking banking, Aadhaar/certificate & scheme filings",
+        "Farmers needing solar pump, inverter & mobile/hardware troubleshooting",
+        "Local students needing exam form filling, printing & digital literacy"
+      ],
+      niches: [
+        "Combined Digital Seva + Solar Inverter/Battery maintenance within 8 km radius",
+        "Doorstep AEPS micro-ATM & crop-insurance documentation camps on harvest days",
+        "Photocopy, lamination & passport-photo express desk near Panchayat Bhavan"
+      ],
+      threats: [
+        "4G/broadband tower downtime disrupting real-time banking & portal transactions",
+        "High competition from low-price photocopy shops near block headquarters",
+        "Portal/regulatory fee changes compressing per-transaction commissions"
+      ],
+      saturationBase: 45,
+      compNote: "Basic cyber-cafes exist at the block headquarters, but reliable Gram-Panchayat-level multi-service digital + solar hubs are underserved.",
+      capSplit: { fixed: 0.62, working: 0.26, contingency: 0.12 },
+      fixedDesc: "Laptop/desktop, biometric scanner, multi-function printer, solar UPS & repair kit",
+      workingDesc: "Toner/paper stock, spare solar/mobile parts, broadband & AEPS float cash",
+      opexMargin: 0.36,
+      skus: [
+        { item: "Govt Scheme / Certificate Filing", unit: "Per Form", village: "₹50", town: "₹80", margin: "65%" },
+        { item: "Solar Inverter / Pump Checkup", unit: "Visit", village: "₹250", town: "₹400", margin: "58%" },
+        { item: "Print / Scan / Lamination Bundle", unit: "Per Set", village: "₹30", town: "₹50", margin: "60%" },
+        { item: "AEPS Micro-Banking Commission", unit: "₹1,000 Txn", village: "₹5–₹10", town: "₹5–₹10", margin: "75%" }
+      ]
+    }
+  };
+
+  // ASSUMED unit economics (placeholders: replace with sourced district data)
+  // capital: fixed + working per unit; qty: units sold per month; fixed: monthly overheads; max: local demand cap
+  const econ = {
+    dairy:       { unit: "buffalo",          capital: 110000, qty: 210,   price: 60,  cost: 38,   fixed: 6000,  max: 20 },
+    retail:      { unit: "stock block",      capital: 150000, qty: 60000, price: 1,   cost: 0.86, fixed: 8000,  max: 8 },
+    textiles:    { unit: "sewing station",   capital: 60000,  qty: 120,   price: 300, cost: 255,  fixed: 7000,  max: 15 },
+    agro:        { unit: "milling line",     capital: 250000, qty: 4000,  price: 40,  cost: 36,   fixed: 14000, max: 4 },
+    poultry:     { unit: "100-bird batch",   capital: 40000,  qty: 75,    price: 220, cost: 150,  fixed: 5000,  max: 20 },
+    handicrafts: { unit: "artisan station",  capital: 60000,  qty: 80,    price: 220, cost: 150,  fixed: 4000,  max: 12 },
+    csc:         { unit: "service desk",     capital: 150000, qty: 300,   price: 70,  cost: 25,   fixed: 10000, max: 3 }
+  };
+  const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
+  let currentAnalysis = null;
+  let activeView = "setup"; // 'setup' | 'module1' | 'module2' | 'advisor'
+
+  // ==============================
+  // 3. HELPERS & RESPONSIVE VIEW SWITCHER
+  // ==============================
+  function formatINR(num) {
+    return "₹" + Math.round(num).toLocaleString("en-IN");
+  }
+
+  function updateMarginPreview() {
+    const m = Math.max(1000, parseFloat(document.getElementById("marginInput").value) || 0);
+    const p = m / 0.10;
+    const mLakhs = (m / 100000).toFixed(2);
+    const pLakhs = (p / 100000).toFixed(2);
+    document.getElementById("marginLakhLabel").textContent = `₹${mLakhs} Lakh (Project: ₹${pLakhs} Lakh)`;
+    document.getElementById("marginSlider").value = Math.min(500000, Math.max(5000, m));
+  }
+
+  function setMargin(val) {
+    document.getElementById("marginInput").value = val;
+    updateMarginPreview();
+    runAnalysis();
+  }
+
+  function isMobileLayout() {
+    return window.innerWidth <= 960;
+  }
+
+  function switchView(view) {
+    activeView = view;
+    const setupPanel = document.getElementById("setupPanel");
+    const resultsCol = document.getElementById("resultsCol");
+
+    // Update mobile nav active state
+    document.querySelectorAll(".mnav-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.view === view);
+    });
+
+    if (isMobileLayout()) {
+      if (view === "setup") {
+        setupPanel.classList.add("mobile-active");
+        resultsCol.classList.add("mobile-hidden");
+      } else {
+        setupPanel.classList.remove("mobile-active");
+        resultsCol.classList.remove("mobile-hidden");
+        activateResultTab(view);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      // Desktop: Sidebar always visible; right panel shows module1/module2/advisor
+      setupPanel.classList.add("mobile-active");
+      resultsCol.classList.remove("mobile-hidden");
+      const targetTab = view === "setup" ? "module1" : view;
+      activateResultTab(targetTab);
+    }
+  }
+
+  function activateResultTab(tabId) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === tabId));
+    const panel = document.getElementById("tab-" + tabId);
+    if (panel) panel.classList.add("active");
+  }
+
+  function generateAndOpenReport() {
+    runAnalysis();
+    if (isMobileLayout()) {
+      switchView("module1");
+    }
+  }
+
+  window.addEventListener("resize", () => {
+    switchView(activeView);
+  });
+
+  // ==============================
+  // 4. NLP PARSER + VOICE INPUT
+  // ==============================
+  function parseNLP() {
+    const raw = document.getElementById("nlpInput").value.trim();
+    if (!raw) return;
+    const lower = raw.toLowerCase();
+
+    const lakhMatch = lower.match(/(\d+(\.\d+)?)\s*(lakh|lac|l)\b/i);
+    const kMatch = lower.match(/(\d+(\.\d+)?)\s*k\b/i);
+    const numMatch = raw.replace(/,/g, "").match(/\b(\d{4,7})\b/);
+
+    let detectedMargin = null;
+    if (lakhMatch) detectedMargin = Math.round(parseFloat(lakhMatch[1]) * 100000);
+    else if (kMatch) detectedMargin = Math.round(parseFloat(kMatch[1]) * 1000);
+    else if (numMatch) detectedMargin = parseInt(numMatch[1], 10);
+
+    if (detectedMargin && detectedMargin >= 1000) {
+      document.getElementById("marginInput").value = detectedMargin;
+      updateMarginPreview();
+    }
+
+    for (const [key, data] of Object.entries(sectorDB)) {
+      if (data.keywords.some(kw => lower.includes(kw))) {
+        document.getElementById("categorySelect").value = key;
+        break;
+      }
+    }
+
+    const villageMatch = raw.match(/([A-Za-z\u0900-\u097F]+)\s*(village|gram|गाँव)/i);
+    if (villageMatch) document.getElementById("villageInput").value = villageMatch[1];
+
+    const blockMatch = raw.match(/([A-Za-z\u0900-\u097F]+)\s*(block|taluka|tehsil|ब्लॉक)/i);
+    if (blockMatch) document.getElementById("blockInput").value = blockMatch[1];
+
+    if (!villageMatch && !blockMatch) {
+      const parts = raw.split(",").map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 1 && !/\d/.test(parts[0])) {
+        document.getElementById("villageInput").value = parts[0];
+      }
+    }
+    generateAndOpenReport();
+  }
+
+  let activeRec = null;
+  function micStatus(msg) { document.getElementById("micStatus").textContent = msg; }
+
+  function startVoice() {
+    if (activeRec) { activeRec.stop(); return; } // second tap stops
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const fallback = " You can also use the mic on your phone keyboard, then tap Fill.";
+    if (!window.isSecureContext) return micStatus("Voice needs the page to be opened over https." + fallback);
+    if (!SpeechRec) return micStatus("This browser has no voice input. Try Chrome or Safari." + fallback);
+    const rec = new SpeechRec();
+    const langMap = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", ta: "ta-IN", bn: "bn-IN" };
+    rec.lang = langMap[document.getElementById("langSelect").value] || "en-IN";
+    const btn = document.getElementById("micBtn");
+    const reset = () => { btn.textContent = "🎙️"; activeRec = null; };
+    const errors = {
+      "not-allowed": "Mic permission is blocked. Allow it in the site settings.",
+      "service-not-allowed": "Speech service is blocked. On iPhone, turn on Siri and Dictation.",
+      "no-speech": "Didn't hear anything. Tap the mic and try again.",
+      "audio-capture": "No microphone available. Another app may be using it.",
+      "network": "Voice recognition needs an internet connection."
+    };
+    let failed = false;
+    rec.onresult = (e) => {
+      document.getElementById("nlpInput").value = e.results[0][0].transcript;
+      micStatus("");
+      parseNLP();
+    };
+    rec.onerror = (e) => { failed = true; micStatus((errors[e.error] || "Voice error: " + e.error + ".") + fallback); reset(); };
+    rec.onend = () => { if (!failed && document.getElementById("micStatus").textContent === "Listening…") micStatus("Didn't catch that. Try again."); reset(); };
+    try {
+      rec.start();
+      activeRec = rec;
+      btn.textContent = "🔴";
+      micStatus("Listening…");
+    } catch (err) {
+      micStatus("Couldn't start the mic." + fallback);
+    }
+  }
+
+  // ==============================
+  // 5. CORE FINANCIAL & FEASIBILITY ENGINE
+  // ==============================
+  function runAnalysis() {
+    const village = document.getElementById("villageInput").value.trim() || "Rampur";
+    const block = document.getElementById("blockInput").value.trim() || "Sadar Block";
+    const district = document.getElementById("districtInput").value.trim() || "District";
+    const catKey = document.getElementById("categorySelect").value;
+    const geoDensity = document.getElementById("geoDensity").value;
+    let margin = parseFloat(document.getElementById("marginInput").value) || 100000;
+    if (margin < 1000) margin = 1000;
+    updateMarginPreview();
+
+    const sector = sectorDB[catKey];
+    const rawProjectCost = margin / 0.10;
+    let projectCost = rawProjectCost;
+    let loanAmount = projectCost * 0.90;
+    let noticeMsg = "";
+
+    let scheme;
+    if (rawProjectCost < 140000) {
+      if (loanAmount > 125000) {
+        loanAmount = 125000;
+        noticeMsg = "Micro Finance Scheme loan is capped at ₹1,25,000. Margin ₹14,000+ qualifies for Term Loan tier.";
+      }
+      scheme = {
+        id: "micro",
+        name: "Micro Finance Scheme (Up to ₹1.40 Lakh)",
+        badge: "Micro Finance Scheme",
+        rateAnnual: 0.065,
+        tenureYears: 3,
+        totalQuarters: 12,
+        moratoriumMonths: 3,
+        moratoriumQuarters: 1
+      };
+    } else {
+      if (rawProjectCost > 5000000) {
+        projectCost = 5000000;
+        loanAmount = 4500000;
+        noticeMsg = `Your margin (${formatINR(margin)}) exceeds the ₹50.00 Lakh Term Loan ceiling. Eligible SCA loan is capped at ₹45,00,000.`;
+      }
+      scheme = {
+        id: "term",
+        name: "Term Loan Scheme (₹1.40 Lakh – ₹50.00 Lakh)",
+        badge: "Term Loan Scheme",
+        rateAnnual: 0.08,
+        tenureYears: 7,
+        totalQuarters: 28,
+        moratoriumMonths: 6,
+        moratoriumQuarters: 2
+      };
+    }
+
+    const rQ = scheme.rateAnnual / 4;
+    const repayQuarters = scheme.totalQuarters - scheme.moratoriumQuarters;
+    const emiQ = loanAmount * (rQ * Math.pow(1 + rQ, repayQuarters)) / (Math.pow(1 + rQ, repayQuarters) - 1);
+
+    let balance = loanAmount;
+    let totalInterest = 0;
+    const schedule = [];
+
+    for (let q = 1; q <= scheme.totalQuarters; q++) {
+      const opening = balance;
+      if (q <= scheme.moratoriumQuarters) {
+        const interest = opening * rQ;
+        totalInterest += interest;
+        schedule.push({
+          quarter: "Q" + q,
+          phase: "Moratorium (Interest Only)",
+          opening, emi: interest, principal: 0, interest, closing: opening, isMoratorium: true
+        });
+      } else {
+        const interest = opening * rQ;
+        let principal = emiQ - interest;
+        if (q === scheme.totalQuarters || principal > opening) principal = opening;
+        const actualEmi = principal + interest;
+        balance = Math.max(0, opening - principal);
+        totalInterest += interest;
+        schedule.push({
+          quarter: "Q" + q,
+          phase: "Repayment",
+          opening, emi: actualEmi, principal, interest, closing: balance, isMoratorium: false
+        });
+      }
+    }
+
+    const effectiveTotalProject = Math.max(rawProjectCost, margin + loanAmount);
+    const fixedCap = effectiveTotalProject * sector.capSplit.fixed;
+    const workingCap = effectiveTotalProject * sector.capSplit.working;
+    const contingencyCap = effectiveTotalProject * sector.capSplit.contingency;
+
+    const e = econ[catKey];
+    const demandCap = Math.max(1, Math.floor(e.max * (geoDensity === "semi_urban" ? 1.45 : geoDensity === "remote" ? 0.72 : 1)));
+    const units = Math.min(demandCap, Math.floor((fixedCap + workingCap) / e.capital));
+    const estMonthlyRevenue = units * e.qty * e.price;
+    const estMonthlyProfit = units * e.qty * (e.price - e.cost) - e.fixed;
+    const monthlyDebtEquivalent = emiQ / 3;
+    const dscr = (estMonthlyProfit / Math.max(1, monthlyDebtEquivalent)).toFixed(2);
+
+    // KPIs
+    document.getElementById("kpiMarginVal").textContent = formatINR(margin);
+    document.getElementById("kpiProjectVal").textContent = formatINR(projectCost);
+    document.getElementById("kpiLoanVal").textContent = formatINR(loanAmount);
+    document.getElementById("kpiEMIVal").textContent = formatINR(emiQ);
+    document.getElementById("kpiEMISub").textContent = `After ${scheme.moratoriumMonths}-mo moratorium`;
+
+    // Module 1 Feasibility
+    const geoMultiplier = geoDensity === "semi_urban" ? 1.45 : (geoDensity === "agrarian" ? 1.0 : 0.72);
+    const radiusAreaKm2 = Math.round(Math.PI * 7.5 * 7.5);
+    const estHouseholds = Math.round(radiusAreaKm2 * (sector.baseHouseholdsPerKm2 / 4.2) * geoMultiplier);
+    const estConsumers = Math.round(estHouseholds * 4.6);
+
+    const saturationPct = Math.min(88, Math.max(18, Math.round(sector.saturationBase * (geoDensity === "semi_urban" ? 1.2 : geoDensity === "remote" ? 0.75 : 1.0))));
+    const viabilityScore = Math.min(95, Math.max(5, Math.round(50 - (saturationPct - 40) * 0.4 + (Number(dscr) - 1.25) * 25)));
+
+    document.getElementById("feasibilityHeader").textContent = `Hyper-Local Feasibility — ${village}, ${block} (${district})`;
+    document.getElementById("viabilityScoreBadge").textContent = `Viability: ${viabilityScore}/100 (${dscr < 1 ? "Not viable" : dscr < 1.25 ? "Risky" : "Workable"})`;
+    document.getElementById("viabilityScoreBadge").className = "badge " + (dscr < 1.25 ? "badge-amber" : "badge-green");
+
+    document.getElementById("m1ReachSummary").innerHTML =
+      `Within a <strong>5–10 km radius</strong> around <strong>${esc(village)}</strong> (${esc(block)}), estimated addressable base is <strong>~${estConsumers.toLocaleString("en-IN")} residents (~${estHouseholds.toLocaleString("en-IN")} households)</strong>. Primary channels:`;
+    document.getElementById("m1ReachChannels").innerHTML = sector.channels.map(c => `<li>${c}</li>`).join("");
+
+    document.getElementById("m2OppSummary").innerHTML =
+      `For a <strong>${formatINR(projectCost)}</strong> ${sector.name} in <strong>${esc(district)}</strong>, key underserved niches:`;
+    document.getElementById("m2OppList").innerHTML = sector.niches.map(n => `<li>${n}</li>`).join("");
+
+    document.getElementById("m4ThreatsList").innerHTML = sector.threats.map(t => `<li>${t}</li>`).join("");
+
+    document.getElementById("m5CompSummary").innerHTML = `Estimated competitor density in <strong>${esc(block)}</strong> block:`;
+    const satColor = saturationPct > 65 ? "#dc2626" : saturationPct > 45 ? "#d97706" : "#16a34a";
+    const satText = saturationPct > 65 ? `High (${saturationPct}%)` : saturationPct > 45 ? `Moderate (${saturationPct}%)` : `Low-Moderate (${saturationPct}%)`;
+    document.getElementById("m5SatLabel").textContent = satText;
+    document.getElementById("m5SatBar").style.width = saturationPct + "%";
+    document.getElementById("m5SatBar").style.background = satColor;
+    document.getElementById("m5CompAdvice").textContent = sector.compNote;
+
+    const scaleLabel = scheme.id === "micro" ? "lean micro-scale (< ₹1.40L)" : "term-loan growth scale";
+    document.getElementById("swotS").innerHTML = `
+      <li>90% concessional SCA loan at ${(scheme.rateAnnual * 100).toFixed(1)}% p.a. minimizes interest cost.</li>
+      <li>${scheme.moratoriumMonths}-month moratorium protects early ${esc(village)} launch cashflow.</li>
+      <li>${formatINR(workingCap)} working capital buffer tailored to ${scaleLabel}.</li>
+    `;
+    document.getElementById("swotW").innerHTML = `
+      <li>Requires disciplined quarterly EMI &amp; cashbook tracking from Day 1.</li>
+      <li>Initial brand trust building needed vs established ${esc(block)} suppliers.</li>
+    `;
+    document.getElementById("swotO").innerHTML = `
+      <li>Capture ~${Math.round(estHouseholds * 0.08).toLocaleString("en-IN")} core repeat households within 5–10 km.</li>
+      <li>Partner with village SHGs / FPOs for reliable local procurement.</li>
+    `;
+    document.getElementById("swotT").innerHTML = `
+      <li>${sector.threats[0]}</li>
+      <li>${sector.threats[2]}</li>
+    `;
+
+    // Pricing Table with data-label for mobile cards
+    document.getElementById("m6PricingIntro").innerHTML =
+      `Optimal pricing calibrated to <strong>${esc(block)} (${geoDensity.replace("_", " ")})</strong> purchasing power:`;
+    document.getElementById("m6PricingTable").innerHTML = sector.skus.map(s => `
+      <tr>
+        <td data-label="Product / SKU"><strong>${s.item}</strong></td>
+        <td data-label="Unit">${s.unit}</td>
+        <td data-label="Village Price">${s.village}</td>
+        <td data-label="Block Town Value">${s.town}</td>
+        <td data-label="Gross Margin"><span class="badge badge-green">${s.margin}</span></td>
+      </tr>
+    `).join("");
+
+    // Module 2 Financial & Scheme Router
+    const capNoticeEl = document.getElementById("capNotice");
+    capNoticeEl.style.display = noticeMsg ? "block" : "none";
+    capNoticeEl.textContent = noticeMsg ? "Note: " + noticeMsg : "";
+
+    document.getElementById("schemeBadge").textContent = scheme.badge;
+    document.getElementById("schemeBadge").className = "badge " + (scheme.id === "micro" ? "badge-green" : "badge-blue");
+    const banner = document.getElementById("schemeBanner");
+    banner.className = "scheme-banner " + (scheme.id === "micro" ? "scheme-micro" : "scheme-term");
+    document.getElementById("schemeName").textContent = scheme.name;
+    document.getElementById("schemeMeta").textContent =
+      `${(scheme.rateAnnual * 100).toFixed(1)}% p.a. • ${scheme.tenureYears} Years (${scheme.totalQuarters}Q) • ${scheme.moratoriumMonths}-Month Moratorium`;
+    document.getElementById("totalInterestDisplay").textContent = formatINR(totalInterest);
+
+    const fPct = Math.round(sector.capSplit.fixed * 100);
+    const wPct = Math.round(sector.capSplit.working * 100);
+    const cPct = 100 - fPct - wPct;
+    document.getElementById("capSplitBar").innerHTML = `
+      <div style="width:${fPct}%; background:#15803d;"></div>
+      <div style="width:${wPct}%; background:#d97706;"></div>
+      <div style="width:${cPct}%; background:#2563eb;"></div>
+    `;
+    document.getElementById("capLegend").innerHTML = `
+      <span><i class="dot" style="background:#15803d;"></i>Fixed (${fPct}%): <strong>${formatINR(fixedCap)}</strong></span>
+      <span><i class="dot" style="background:#d97706;"></i>Working (${wPct}%): <strong>${formatINR(workingCap)}</strong></span>
+      <span><i class="dot" style="background:#2563eb;"></i>Reserve (${cPct}%): <strong>${formatINR(contingencyCap)}</strong></span>
+    `;
+    document.getElementById("capBreakdownList").innerHTML = `
+      <li><strong>Fixed Assets (${formatINR(fixedCap)}):</strong> ${sector.fixedDesc}</li>
+      <li><strong>Working Capital (${formatINR(workingCap)}):</strong> ${sector.workingDesc}</li>
+      <li><strong>Reserve (${formatINR(contingencyCap)}):</strong> Buffer for moratorium interest &amp; seasonal shocks.</li>
+    `;
+
+    document.getElementById("opexList").innerHTML = `
+      <li><strong>Assumed capacity:</strong> ${units} × ${e.unit} (demand cap ${demandCap})${units ? "" : ". Capital is too small for one unit"}</li>
+      <li><strong>Projected Monthly Turnover:</strong> ${formatINR(estMonthlyRevenue)} / mo</li>
+      <li><strong>Est. Operating Costs:</strong> ${formatINR(estMonthlyRevenue - estMonthlyProfit)} / mo</li>
+      <li><strong>Monthly Surplus (Pre-EMI):</strong> <strong style="color:var(--primary);">${formatINR(estMonthlyProfit)} / mo</strong></li>
+      <li><strong>Monthly Debt Burden (EMI/3):</strong> ${formatINR(monthlyDebtEquivalent)} / mo</li>
+      <li><strong>Debt Service Coverage (DSCR):</strong> <span class="badge ${dscr >= 1.4 ? "badge-green" : "badge-amber"}">${dscr}x</span></li>
+    `;
+
+    // Quarterly Schedule with data-label for mobile cards
+    document.getElementById("scheduleBody").innerHTML = schedule.map(row => `
+      <tr class="${row.isMoratorium ? "moratorium-row" : ""}">
+        <td data-label="Quarter"><strong>${row.quarter}</strong></td>
+        <td data-label="Phase">${row.phase}</td>
+        <td data-label="Opening Balance">${formatINR(row.opening)}</td>
+        <td data-label="Quarterly EMI"><strong>${formatINR(row.emi)}</strong></td>
+        <td data-label="Principal">${formatINR(row.principal)}</td>
+        <td data-label="Interest">${formatINR(row.interest)}</td>
+        <td data-label="Closing Balance">${formatINR(row.closing)}</td>
+      </tr>
+    `).join("");
+
+    currentAnalysis = {
+      village, block, district, sector, margin, projectCost, loanAmount,
+      scheme, emiQ, totalInterest, schedule, workingCap, fixedCap,
+      estConsumers, saturationPct, viabilityScore, dscr
+    };
+
+    seedAdvisorGreeting();
+  }
+
+  // ==============================
+  // 6. CSV EXPORT & AI ADVISOR
+  // ==============================
+  function downloadCSV() {
+    if (!currentAnalysis) return;
+    const headers = ["Quarter", "Phase", "Opening Balance (INR)", "Quarterly EMI (INR)", "Principal (INR)", "Interest (INR)", "Closing Balance (INR)"];
+    const rows = currentAnalysis.schedule.map(r => [
+      r.quarter, r.phase, Math.round(r.opening), Math.round(r.emi),
+      Math.round(r.principal), Math.round(r.interest), Math.round(r.closing)
+    ]);
+    const csv = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `GramUdyam_${currentAnalysis.village}_${currentAnalysis.scheme.id}_Schedule.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function seedAdvisorGreeting() {
+    const chatBox = document.getElementById("chatBox");
+    const a = currentAnalysis;
+    chatBox.innerHTML = "";
+    appendMsg("ai",
+      `Namaste! Your <strong>${a.sector.name}</strong> plan for <strong>${esc(a.village)}, ${esc(a.block)}</strong> is ready.<br><br>
+       With <strong>${formatINR(a.margin)}</strong> margin, you qualify for the <strong>${a.scheme.name}</strong> (Loan: <strong>${formatINR(a.loanAmount)}</strong> at <strong>${(a.scheme.rateAnnual * 100).toFixed(1)}%</strong>, Quarterly EMI: <strong>${formatINR(a.emiQ)}</strong>). Ask me anything!`
+    );
+  }
+
+  function appendMsg(role, html) {
+    const chatBox = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = "msg " + (role === "user" ? "msg-user" : "msg-ai");
+    div.innerHTML = html;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function askPreset(text) {
+    document.getElementById("chatInput").value = text;
+    sendChat();
+  }
+
+  function sendChat() {
+    const input = document.getElementById("chatInput");
+    const q = input.value.trim();
+    if (!q) return;
+    appendMsg("user", esc(q));
+    input.value = "";
+
+    const a = currentAnalysis;
+    const lower = q.toLowerCase();
+    let reply = "";
+
+    if (lower.includes("micro") || lower.includes("term") || lower.includes("compare")) {
+      reply = `<strong>Micro Finance vs Term Loan:</strong><br>
+      • <strong>Micro Finance (&lt; ₹1.40L):</strong> 6.5%, 3 yrs, 3-mo moratorium, max ₹1.25L loan.<br>
+      • <strong>Term Loan (₹1.40L – ₹50.00L):</strong> 8.0%, 7 yrs, 6-mo moratorium, max ₹45.00L loan.<br>
+      Your current project (${formatINR(a.projectCost)}) uses <strong>${a.scheme.badge}</strong>.`;
+    } else if (lower.includes("doc") || lower.includes("apply") || /\bsca\b/.test(lower) || lower.includes("loan")) {
+      reply = `<strong>SCA Loan Application Checklist for ${esc(a.village)}:</strong><br>
+      1. Aadhaar &amp; Community/Category Certificate.<br>
+      2. Bank proof of 10% Margin Money (<strong>${formatINR(a.margin)}</strong>).<br>
+      3. Printed copy of this <strong>Feasibility &amp; EMI Dossier</strong> (tap "Save PDF").<br>
+      4. Equipment quotes (${formatINR(a.fixedCap)}) &amp; Panchayat unit NOC.`;
+    } else if (lower.includes("risk") || lower.includes("threat") || lower.includes("seasonal") || lower.includes("supply")) {
+      reply = `<strong>Risk Mitigation in ${esc(a.block)}:</strong><br>
+      • Top local threat: <em>${a.sector.threats[0]}</em><br>
+      • Reserve <strong>${formatINR(a.workingCap)}</strong> strictly for working capital.<br>
+      • Split sales across village retail and ${esc(a.block)} town buyers to avoid single-buyer dependency.`;
+    } else if (lower.includes("moratorium") || lower.includes("working capital") || lower.includes("cashflow") || lower.includes("emi")) {
+      reply = `<strong>Moratorium &amp; Cashflow:</strong><br>
+      During the <strong>${a.scheme.moratoriumMonths}-month moratorium</strong>, principal is ₹0 and quarterly interest is <strong>${formatINR(a.schedule[0].interest)}</strong>. From Q${a.scheme.moratoriumQuarters + 1}, quarterly EMI is <strong>${formatINR(a.emiQ)}</strong> (DSCR: <strong>${a.dscr}x</strong>).`;
+    } else {
+      reply = `For <strong>${a.sector.name}</strong> in <strong>${esc(a.village)}</strong>:<br>
+      • Focus on niche: <em>${a.sector.niches[0]}</em><br>
+      • 5–10 km reach: <strong>~${a.estConsumers.toLocaleString("en-IN")} people</strong> (Saturation: ${a.saturationPct}%).`;
+    }
+
+    setTimeout(() => appendMsg("ai", reply), 200);
+  }
+
+  // ==============================
+  // 7. EVENTS & INITIALIZATION
+  // ==============================
+  document.getElementById("langSelect").addEventListener("change", function () {
+    const dict = i18n[this.value] || i18n.en;
+    for (const [key, text] of Object.entries(dict)) {
+      const el = document.getElementById("t-" + key);
+      if (el) el.textContent = text;
+    }
+  });
+
+  document.getElementById("marginSlider").addEventListener("input", function () {
+    document.getElementById("marginInput").value = this.value;
+    updateMarginPreview();
+    runAnalysis();
+  });
+
+  document.getElementById("marginInput").addEventListener("input", updateMarginPreview);
+
+  ["villageInput", "blockInput", "districtInput", "categorySelect", "marginInput", "geoDensity"].forEach(id => {
+    document.getElementById(id).addEventListener("change", runAnalysis);
+  });
+
+  runAnalysis();
+  switchView(isMobileLayout() ? "setup" : "module1");
+</script>
+</body>
+</html>
