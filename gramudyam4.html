@@ -528,6 +528,9 @@
       .card { box-shadow: none; border: 1px solid #ccc; }
       .table-wrap { max-height: none; overflow: visible; }
     }
+    .container > *, .grid-2 > * { min-width: 0; }
+    @media (max-width: 960px) { .container { grid-template-columns: minmax(0, 1fr); } .helper-row { flex-wrap: wrap; gap: 4px; } }
+    @media (max-width: 400px) { .nlp-row { flex-wrap: wrap; } .nlp-row input { flex-basis: 100%; } }
   </style>
 </head>
 <body>
