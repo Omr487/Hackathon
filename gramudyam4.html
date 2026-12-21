@@ -1334,7 +1334,7 @@
   }
 
   function generateAndOpenReport() {
-    runAnalysis();
+    if (runAnalysis() === false) return;
     if (isMobileLayout()) {
       switchView("module1");
     }
@@ -1366,15 +1366,18 @@
       updateMarginPreview();
     }
 
-    for (const [key, data] of Object.entries(sectorDB)) {
+    for (const [key, data] of Object.entries(sectorDB).sort((x, y) => (x[0] === "retail") - (y[0] === "retail"))) {
       if (data.keywords.some(kw => lower.includes(kw))) {
         document.getElementById("categorySelect").value = key;
         break;
       }
     }
 
-    const villageMatch = raw.match(/([A-Za-z\u0900-\u097F]+)\s*(village|gram|गाँव)/i);
+    const villageMatch = raw.match(/\b(?:in|at)\s+(?:village|gram)\s+([A-Za-z\u0900-\u097F]+)/i) || raw.match(/([A-Za-z\u0900-\u097F]+)\s*(village|gram|गाँव)/i);
     if (villageMatch) document.getElementById("villageInput").value = villageMatch[1];
+
+    const distMatch = raw.match(/[A-Za-z\u0900-\u097F]+\s+village\s+([A-Za-z\u0900-\u097F]+)\s*(,|$)/i);
+    if (distMatch && !/(^|\s)(in|at|my|the|a|from|of|our|near)\s+village/i.test(distMatch[0])) document.getElementById("districtInput").value = distMatch[1];
 
     const blockMatch = raw.match(/([A-Za-z\u0900-\u097F]+)\s*(block|taluka|tehsil|ब्लॉक)/i);
     if (blockMatch) document.getElementById("blockInput").value = blockMatch[1];
@@ -1436,8 +1439,14 @@
     const district = document.getElementById("districtInput").value.trim() || "District";
     const catKey = document.getElementById("categorySelect").value;
     const geoDensity = document.getElementById("geoDensity").value;
-    let margin = parseFloat(document.getElementById("marginInput").value) || 100000;
-    if (margin < 1000) margin = 1000;
+    const margin = parseFloat(document.getElementById("marginInput").value) || 0;
+    const marginLabel = document.getElementById("marginLakhLabel");
+    if (margin < 5000) {
+      marginLabel.textContent = "Enter at least ₹5,000. Plan not updated.";
+      marginLabel.style.color = "var(--danger)";
+      return false;
+    }
+    marginLabel.style.color = "var(--primary)";
     updateMarginPreview();
 
     const sector = sectorDB[catKey];
@@ -1450,6 +1459,7 @@
     if (rawProjectCost < 140000) {
       if (loanAmount > 125000) {
         loanAmount = 125000;
+        projectCost = margin + loanAmount;
         noticeMsg = "Micro Finance Scheme loan is capped at ₹1,25,000. Margin ₹14,000+ qualifies for Term Loan tier.";
       }
       scheme = {
@@ -1513,7 +1523,7 @@
       }
     }
 
-    const effectiveTotalProject = Math.max(rawProjectCost, margin + loanAmount);
+    const effectiveTotalProject = scheme.id === "micro" ? projectCost : Math.max(rawProjectCost, margin + loanAmount);
     const fixedCap = effectiveTotalProject * sector.capSplit.fixed;
     const workingCap = effectiveTotalProject * sector.capSplit.working;
     const contingencyCap = effectiveTotalProject * sector.capSplit.contingency;
