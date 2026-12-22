@@ -58,7 +58,8 @@ Open the HTML file in a browser. For voice input, serve it over https (for examp
 HTML5, CSS3, JavaScript, Web Speech API. Tested with TestSprite and manual checks on desktop and mobile.
 
 ## Team
-Omr487
-aryan04082007
-dhruvrana157
-Ronit1906
+- @Omr487
+- @aryan04082007
+- @dhruvrana157
+- @Ronit1906
+- @KabirVyas_01
